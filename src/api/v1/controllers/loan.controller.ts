@@ -1,5 +1,6 @@
-import { Request, Response } from "express";
+import { Request, Response, NextFunction } from "express";
 import { loans } from "../models/loan.data";
+import { AppError } from "../errors/AppError";
 
 // Get all loan applications
 export const getAllLoans = (req: Request, res: Response) => {
@@ -8,18 +9,26 @@ export const getAllLoans = (req: Request, res: Response) => {
 };
 
 // Get one loan application by ID
-export const getLoanById = (req: Request, res: Response) => {
+export const getLoanById = (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): void => {
   const id = Number(req.params.id);
 
   const loan = loans.find((loan) => loan.id === id);
 
   if (!loan) {
-    return res.status(404).json({
-      message: "Loan application not found"
-    });
+    return next(
+      new AppError(
+        "Loan application not found",
+        404,
+        "LOAN_NOT_FOUND"
+      )
+    );
   }
 
-  return res.status(200).json(loan);
+  res.status(200).json(loan);
 };
 
 export const createLoan = (req: Request, res: Response): void => {
