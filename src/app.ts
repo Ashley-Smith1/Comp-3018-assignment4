@@ -1,6 +1,7 @@
 import express from "express";
 import morgan from "morgan";
 import loanRoutes from "./api/v1/routes/loan.routes";
+import { errorHandler } from "./api/v1/middleware/errorHandler";
 
 const app = express();
 
@@ -18,5 +19,8 @@ app.get("/health", (req, res) => {
 
 // Loan application routes
 app.use("/api/v1/loans", loanRoutes);
+
+// Global error handler must be last
+app.use(errorHandler);
 
 export default app;
