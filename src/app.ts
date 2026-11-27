@@ -1,13 +1,14 @@
 import express from "express";
-import morgan from "morgan";
+import { consoleLogger, fileLogger } from "./api/v1/middleware/logger";
 import loanRoutes from "./api/v1/routes/loan.routes";
-import { errorHandler } from "./api/v1/middleware/errorHandler";
+import errorHandler from "./api/v1/middleware/errorHandler";
 
 const app = express();
 
 // Middleware
 app.use(express.json());
-app.use(morgan("dev"));
+app.use(consoleLogger);
+app.use(fileLogger);
 
 // Public health check
 app.get("/health", (req, res) => {
