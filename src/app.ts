@@ -5,6 +5,18 @@ import errorHandler from "./api/v1/middleware/errorHandler";
 
 const app = express();
 
+// Import the new userRoutes
+import userRoutes from "./api/v1/routes/userRoutes";
+
+// Mount the user routes under /users
+app.use("/api/v1/users", userRoutes);
+
+// Import the new adminRoutes
+import adminRoutes from "./api/v1/routes/adminRoutes";
+
+// Mount the admin routes under /admin
+app.use("/api/v1/admin", adminRoutes);
+
 // Logging middleware
 if (process.env.NODE_ENV === "production") {
   // In production, log to files

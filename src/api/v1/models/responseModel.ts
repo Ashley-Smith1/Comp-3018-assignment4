@@ -14,3 +14,16 @@ export const errorResponse = (message: string, code: string) => ({
     },
     timestamp: new Date().toISOString(),
 });
+
+/**
+ * Creates a standardized success response.
+ */
+export const successResponse = (
+  data: unknown,
+  message: string = "Success"
+) => ({
+  success: true,
+  message,
+  data,
+  timestamp: new Date().toISOString(),
+});
