@@ -1,22 +1,34 @@
-import morgan from "morgan";
+import morgan, { StreamOptions } from "morgan";
 import fs from "fs";
 import path from "path";
 
-// Create the logs folder if it doesn't exist
-const logDirectory = path.join(process.cwd(), "src", "logs");
+// Ensure logs directory exists
+const logsDir = path.join(__dirname, "../../../logs");
+if (!fs.existsSync(logsDir)) {
+    fs.mkdirSync(logsDir, { recursive: true });
+}
 
-fs.mkdirSync(logDirectory, { recursive: true });
-
-// Create a file to store HTTP request logs
-const accessLogStream = fs.createWriteStream(
-  path.join(logDirectory, "access.log"),
-  { flags: "a" }
-);
-
-// Log HTTP requests in the terminal
-export const consoleLogger = morgan("dev");
-
-// Log HTTP requests in a file
-export const fileLogger = morgan("combined", {
-  stream: accessLogStream
+// Create a write stream (in append mode) for access logs
+const accessLogStream = fs.createWriteStream(path.join(logsDir, "access.log"), {
+    flags: "a",
 });
+
+// Define custom stream options for error logging
+const errorLogStream: StreamOptions = {
+    write: (message) =>
+        fs.appendFileSync(path.join(logsDir, "error.log"), message),
+};
+
+// Setup the logger for access logs (all requests)
+const accessLogger = morgan("combined", { stream: accessLogStream });
+
+// Setup the logger for error logs (4xx and 5xx status codes only)
+const errorLogger = morgan("combined", {
+    stream: errorLogStream,
+    skip: (req, res) => res.statusCode < 400,
+});
+
+// Console logger for development
+const consoleLogger = morgan("dev");
+
+export { accessLogger, errorLogger, consoleLogger };

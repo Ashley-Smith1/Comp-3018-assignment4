@@ -1,14 +1,22 @@
 import express from "express";
-import { consoleLogger, fileLogger } from "./api/v1/middleware/logger";
+import { consoleLogger, accessLogger, errorLogger } from "./api/v1/middleware/logger";
 import loanRoutes from "./api/v1/routes/loan.routes";
 import errorHandler from "./api/v1/middleware/errorHandler";
 
 const app = express();
 
-// Middleware
+// Logging middleware
+if (process.env.NODE_ENV === "production") {
+  // In production, log to files
+  app.use(accessLogger);
+  app.use(errorLogger);
+} else {
+  // In development, log to console
+  app.use(consoleLogger);
+}
+
+// Body parsing middleware
 app.use(express.json());
-app.use(consoleLogger);
-app.use(fileLogger);
 
 // Public health check
 app.get("/health", (req, res) => {
