@@ -34,7 +34,9 @@ app.use(express.json());
 app.get("/health", (req, res) => {
   res.status(200).json({
     status: "OK",
-    message: "High-Risk Loan Monitoring API is running"
+    uptime: process.uptime(),
+    timestamp: new Date().toISOString(),
+    version: "1.0.0"
   });
 });
 

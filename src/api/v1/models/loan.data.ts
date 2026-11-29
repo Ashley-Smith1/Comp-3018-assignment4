@@ -28,5 +28,14 @@ export const loans: Loan[] = [
     amount: 1000000,
     status: "flagged",
     createdAt: "2025-01-03T10:00:00.000Z"
-  }
+  },
+
+  {
+  id: 5,
+  applicant: "Test User",
+  amount: 75000,
+  status: "pending",
+  createdAt: "2025-12-19T20:00:41.410Z"
+}
+
 ];
